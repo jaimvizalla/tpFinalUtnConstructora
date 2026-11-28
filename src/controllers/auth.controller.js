@@ -1,4 +1,4 @@
-import bvrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/user.model.js';
 import { successResponse, errorResponse } from '../utils/responses.js';
@@ -7,9 +7,9 @@ export const register = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        const existingUSer = await User.findOne({ email });
+        const existingUser = await User.findOne({ email });
         if (existingUser) {
-            return errorResponse(res, 409, null, 'El correo elecectronico ya se encuentra registrado');
+            return errorResponse(res, 409, null, 'El correo electronico ya se encuentra registrado');
         }
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = await User.create({ name, email, password: hashedPassword });
