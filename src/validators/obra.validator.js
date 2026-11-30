@@ -5,3 +5,11 @@ export const createObraSchema = z.object({
     ubicacion: z.string().min(1, {message: 'La ubicacion es obligatoria'}),
     presupuesto: z.number().positive({message: 'El presupuesto debe ser un numero mayor a 0'})
 });
+
+export const updateObraSchema =createObraSchema.partial();
+
+export const updateAvanceSchema = z.object({
+    avance: z.number({ required_error: 'El avance es obligatorio' })
+    .min(1,{ message: 'El incremento de avance debe ser al menos 1%' })
+    .max(100,{ message: 'El avance no puede superar el 100%'})
+});
