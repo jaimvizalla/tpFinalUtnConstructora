@@ -1,7 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import userRouter from './routes/user.routes.js'
+import userRouter from './routes/user.routes.js';
+import obraRouter from './routes/obra.routes.js';
 import { connectDB } from './config/db.js';
 import { successResponse } from './utils/responses.js';
 
@@ -25,6 +26,7 @@ app.get('/',(req,res) => {
 });
 
 app.use('/users', userRouter);
+app.use('/obras', obraRouter);
 
 app.listen(PORT, () => {
     console.log(`Servidor escuchando en http://localhost:${PORT}`);

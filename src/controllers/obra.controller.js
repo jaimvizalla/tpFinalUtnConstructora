@@ -1,4 +1,4 @@
-import { Obra } from '../models/obra.model';
+import { Obra } from '../models/obra.model.js';
 import { successResponse, errorResponse } from '../utils/responses.js';
 
 export const createObra = async (req, res) => {

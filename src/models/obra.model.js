@@ -17,6 +17,17 @@ const obraSchema = new mongoose.Schema(
             type: Number,
             required: true
         },
+        porcentajeAvance: {
+            type: Number,
+            default:0,
+            min: 0,
+            max: 100
+        },
+        estado: {
+            type: String,
+            enum: ['EN_PROGRESO', 'FINALIZADA'],
+            default: 'EN_PROGRESO'
+        },
         user: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',
