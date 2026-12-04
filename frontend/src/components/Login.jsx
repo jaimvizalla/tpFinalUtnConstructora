@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function Login() {
+export default function Login({ setToken }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [mensaje, setMensaje] = useState('');
@@ -24,6 +24,7 @@ export default function Login() {
 
             if (data.success){
                 localStorage.setItem('token', data.data.token);
+                setToken(data.data.token);
                 setMensaje('¡Login exitoso! Token guardado.');
             } else{
                 setMensaje(data.message || 'Credenciales invalidas');
@@ -72,7 +73,7 @@ return(
             <p className={`login-message ${mensaje.includes('exitoso') ? 'succes' : 'error'}`}>
                 {mensaje}
             </p>
-        )}
+        )}-
     </section>
     );
 }
